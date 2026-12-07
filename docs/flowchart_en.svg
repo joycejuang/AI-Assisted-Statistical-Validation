@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1900" viewBox="0 0 1600 1900">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3d4752"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #111b24; text-anchor: middle; }
+      .t { font-size: 32px; font-weight: 700; }
+      .s { font-size: 25px; }
+      .lab { font-size: 26px; font-weight: 700; }
+      .box { fill: #f7f8f9; stroke: #3d4752; stroke-width: 3.5; }
+      .side { fill: #e6eef5; stroke: #5b7a99; stroke-width: 3; stroke-dasharray: 9 6; }
+      .stop { fill: #fbe3b3; stroke: #c9902f; stroke-width: 3.5; }
+      .go { fill: #c3ebd3; stroke: #6fa883; stroke-width: 3.5; }
+      .ln { stroke: #3d4752; stroke-width: 3.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="1600" height="1900" fill="#ffffff"/>
+
+  <!-- Step 1 -->
+  <rect class="box" x="220" y="20" width="960" height="140" rx="16"/>
+  <text class="t" x="700" y="68">Step 1: Load configuration (config_*.py)</text>
+  <text class="s" x="700" y="108">Data paths of all sources, verification period, accumulation (weekly / monthly)</text>
+  <text class="s" x="700" y="142">Percentiles, season definition, verification domain, missing-data rule</text>
+  <line class="ln" x1="700" y1="160" x2="700" y2="208" marker-end="url(#ah)"/>
+
+  <!-- Step 2 -->
+  <rect class="box" x="220" y="210" width="960" height="140" rx="16"/>
+  <text class="t" x="700" y="258">Step 2: Load grid-point climatological thresholds</text>
+  <text class="s" x="700" y="298">OBS 1998–2023, same season and same accumulation period</text>
+  <text class="s" x="700" y="332">Grid-specific percentile thresholds (50th, 75th, 90th, etc.)</text>
+  <line class="ln" x1="700" y1="350" x2="700" y2="398" marker-end="url(#ah)"/>
+
+  <!-- Step 3 -->
+  <rect class="box" x="220" y="400" width="960" height="140" rx="16"/>
+  <text class="t" x="700" y="448">Step 3: Case screening (Stage 1)</text>
+  <text class="s" x="700" y="488">Check daily whether observation files exist</text>
+  <text class="s" x="700" y="522">→ list of candidate start dates (valid_cases)</text>
+  <line class="ln" x1="700" y1="540" x2="700" y2="588" marker-end="url(#ah)"/>
+
+  <!-- Step 4 -->
+  <rect class="box" x="220" y="590" width="960" height="140" rx="16"/>
+  <text class="t" x="700" y="638">Step 4: Data QC and verification domain (Stage 1.5)</text>
+  <text class="s" x="700" y="678">Scan all source files; exclude persistently missing grid points</text>
+  <text class="s" x="700" y="712">and 656 points outside the ANA domain → output QC report</text>
+  <!-- QC only -->
+  <line class="ln" x1="1180" y1="660" x2="1238" y2="660" stroke-dasharray="9 6" marker-end="url(#ah)"/>
+  <rect class="side" x="1240" y="605" width="330" height="110" rx="14"/>
+  <text class="t" x="1405" y="650" style="font-size:28px">QC-only mode</text>
+  <text class="s" x="1405" y="690">Output report and stop</text>
+  <line class="ln" x1="700" y1="730" x2="700" y2="778" marker-end="url(#ah)"/>
+
+  <!-- Step 5 -->
+  <rect class="box" x="220" y="780" width="960" height="140" rx="16"/>
+  <text class="t" x="700" y="828">Step 5: Read and accumulate data (Stage 2, parallel)</text>
+  <text class="s" x="700" y="868">Read observation and all sources daily (incl. ensemble members)</text>
+  <text class="s" x="700" y="902">Accumulate to weekly / monthly total or mean; assign season by mid-date</text>
+  <line class="ln" x1="700" y1="920" x2="700" y2="968" marker-end="url(#ah)"/>
+
+  <!-- Decision -->
+  <polygon class="box" points="700,970 930,1060 700,1150 470,1060"/>
+  <text class="t" x="700" y="1052" style="font-size:29px">Missing data</text>
+  <text class="t" x="700" y="1090" style="font-size:29px">in any source?</text>
+  <line class="ln" x1="470" y1="1060" x2="412" y2="1060" marker-end="url(#ah)"/>
+  <text class="lab" x="441" y="1046">Yes</text>
+  <rect class="stop" x="20" y="990" width="390" height="140" rx="16"/>
+  <text class="t" x="215" y="1038" style="font-size:29px">Drop this start date</text>
+  <text class="s" x="215" y="1078">Logged in missing_log</text>
+  <text class="s" x="215" y="1112">(strict common sample)</text>
+  <line class="ln" x1="700" y1="1150" x2="700" y2="1198" marker-end="url(#ah)"/>
+  <text class="lab" x="730" y="1182">No</text>
+
+  <!-- Step 6 -->
+  <rect class="box" x="220" y="1200" width="960" height="140" rx="16"/>
+  <text class="t" x="700" y="1248">Step 6: Compute verification metrics</text>
+  <text class="s" x="700" y="1288">Deterministic: ME, RMSE, MAE, spatial / temporal Corr, CSI, FBI, FSS</text>
+  <text class="s" x="700" y="1322">Ensemble: rank histogram, reliability diagram, ROC</text>
+  <line class="ln" x1="700" y1="1340" x2="700" y2="1388" marker-end="url(#ah)"/>
+
+  <!-- Step 7 -->
+  <rect class="box" x="220" y="1390" width="960" height="140" rx="16"/>
+  <text class="t" x="700" y="1438">Step 7: Aggregate and export (Stage 3)</text>
+  <text class="s" x="700" y="1478">Aggregate metrics by season and export statistics</text>
+  <text class="s" x="700" y="1512">Update case list and missing-data summary (missing_summary)</text>
+  <line class="ln" x1="700" y1="1530" x2="700" y2="1578" marker-end="url(#ah)"/>
+
+  <!-- Step 8 -->
+  <rect class="box" x="220" y="1580" width="960" height="140" rx="16"/>
+  <text class="t" x="700" y="1628">Step 8: Significance testing and plotting</text>
+  <text class="s" x="700" y="1668">Bootstrap confidence intervals and significance, ACC, RPSS</text>
+  <text class="s" x="700" y="1702">Plot verification and case-study figures; build web report data</text>
+  <line class="ln" x1="700" y1="1720" x2="700" y2="1768" marker-end="url(#ah)"/>
+
+  <!-- Output -->
+  <rect class="go" x="250" y="1770" width="900" height="100" rx="16"/>
+  <text class="t" x="700" y="1832">Outputs: figures, statistics tables, web report</text>
+</svg>
